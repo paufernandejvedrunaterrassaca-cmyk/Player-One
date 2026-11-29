@@ -2,7 +2,6 @@ package com.victor.player1
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Toast
 import androidx.fragment.app.viewModels
 import com.victor.player1.databinding.FragmentLoginBinding
 
@@ -25,9 +24,11 @@ class LoginFragment : BindingFragment<FragmentLoginBinding>(FragmentLoginBinding
             viewModel.setEmail(binding.editEmail.text.toString())
             viewModel.setPassword(binding.editPassword.text.toString())
 
-            if (viewModel.validateLogin()) {
-                Toast.makeText(requireContext(), "Dades correctes", Toast.LENGTH_SHORT).show()
-            }
+            viewModel.validateLogin()
+        }
+
+        binding.buttonCreateAccount.setOnClickListener {
+            navigateTo(RegisterFragment())
         }
     }
 }

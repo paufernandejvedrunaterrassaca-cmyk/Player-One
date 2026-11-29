@@ -307,6 +307,7 @@
         android:orientation="vertical">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_register"
             android:layout_width="match_parent"
             android:layout_height="60dp"
             android:backgroundTint="@color/gold"
@@ -334,6 +335,7 @@
                 android:textSize="16sp" />
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/button_go_login"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:backgroundTint="@android:color/transparent"
