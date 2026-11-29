@@ -54,30 +54,79 @@ Per crear-lo utilitzem PopupMenu, afegim les opcions amb menu.add() i controlem 
 
 D'aquesta manera, hem pogut organitzar la navegació i les diferents opcions de l'aplicació perquè siguin fàcils d'utilitzar.
 
-# Documentació del View Modeld – Pràctica 07.1
+# Documentació del ViewModel i l'observabilitat – Pràctica 07.1
 
-En aquesta pràctica hem modificat la pantalla de Login de Player-One per aplicar el patró MVVM i utilitzar ViewModel i LiveData.
+En aquesta pràctica hem modificat les pantalles de Login i Register de Player-One per aplicar el patró MVVM i treballar amb ViewModel i LiveData.
 
-### 1. LoginViewModel
+L'objectiu és separar la lògica de les pantalles de la part visual, de manera que les validacions i la gestió de les dades es trobin als ViewModel.
 
-Hem creat la classe `LoginViewModel`, que s'encarrega de gestionar les dades i validar el correu electrònic i la contrasenya.
+## 1. LoginViewModel
+
+Hem creat la classe `LoginViewModel`, que s'encarrega de gestionar les dades introduïdes a la pantalla de Login i de validar el correu electrònic i la contrasenya.
 
 Hem utilitzat `MutableLiveData` per modificar les dades des del ViewModel i `LiveData` perquè el Fragment pugui observar els canvis sense modificar-les directament.
 
-També hem creat les funcions `setEmail()`, `setPassword()`, `validateEmail()`, `validatePassword()` i `validateLogin()` per gestionar i comprovar les dades introduïdes.
+També hem creat les funcions `setEmail()`, `setPassword()`, `validateEmail()`, `validatePassword()` i `validateLogin()` per guardar i comprovar les dades introduïdes.
 
-### 2. LoginFragment
+## 2. RegisterViewModel
 
-Hem modificat `LoginFragment` per connectar-lo amb el ViewModel mitjançant `by viewModels()`.
+Hem creat la classe `RegisterViewModel` per gestionar les dades de la pantalla de registre.
 
-Hem utilitzat `observe(viewLifecycleOwner)` per detectar els errors de validació i mostrar-los als camps corresponents. També hem configurat el botó Login perquè enviï les dades al ViewModel i executi les validacions.
+En aquest cas, tenim quatre camps: nom d'usuari, correu electrònic, contrasenya i confirmació de la contrasenya.
 
-### 3. Proves i resultat
+Igual que al LoginViewModel, hem utilitzat `MutableLiveData` i `LiveData` per gestionar i observar les dades.
 
-Hem comprovat el funcionament amb diferents casos: camps buits, correu incorrecte, contrasenya de menys de 6 caràcters i dades correctes. Totes les validacions han funcionat correctament.
+També hem creat les funcions corresponents per guardar els valors i validar cada camp. Per exemple, comprovem que els camps no estiguin buits, que la contrasenya tingui almenys 6 caràcters i que les dues contrasenyes coincideixin.
 
-### 4. Usabilitat i accessibilitat
+Finalment, la funció `validateRegister()` agrupa totes les comprovacions i retorna si el formulari és correcte o no.
 
-Aquesta part de la pràctica se centra principalment en la lògica interna de l'aplicació i no en el disseny de les interfícies. Per aquest motiu, ens hem centrat en el funcionament i la validació de les dades, sense necessitat de fer modificacions específiques d'accessibilitat.
+## 3. LoginFragment i RegisterFragment
 
-Pel que fa a la usabilitat, hem incorporat missatges d'error que permeten a l'usuari identificar què ha de corregir quan introdueix dades incorrectes.
+Hem modificat els dos Fragment per connectar-los amb els seus respectius ViewModel mitjançant `by viewModels()`.
+
+Hem utilitzat `observe(viewLifecycleOwner)` per detectar els canvis dels LiveData i mostrar els missatges d'error als camps corresponents.
+
+Quan l'usuari prem el botó de Login o Register, el Fragment recull les dades dels camps, les envia al ViewModel i executa les validacions.
+
+També hem afegit la navegació entre les dues pantalles. Des de Login podem accedir a Register mitjançant el botó de crear compte, i des de Register podem tornar a Login.
+
+## 4. Proves i resultat
+
+Hem provat les dues pantalles amb diferents situacions per comprovar que les validacions funcionen correctament.
+
+Algunes de les proves realitzades són:
+
+- Deixar els camps buits.
+- Introduir un correu electrònic buit.
+- Introduir una contrasenya buida.
+- Introduir una contrasenya amb menys de 6 caràcters.
+- Introduir dues contrasenyes diferents.
+- Introduir totes les dades correctament.
+- Girar la pantalla per comprovar que es conserven les dades gestionades pel ViewModel.
+- Comprovar que la navegació entre Login i Register funciona correctament.
+
+Les proves han funcionat correctament i els missatges d'error apareixen als camps corresponents quan les dades no són vàlides.
+
+## 5. Accessibilitat
+
+Aquesta pràctica se centra principalment en la lògica interna de l'aplicació i en la implementació de MVVM, ViewModel i LiveData, no en la modificació del disseny de les pantalles.
+
+Per aquest motiu, no hem aplicat correccions específiques d'accessibilitat relacionades amb els canvis d'aquesta activitat.
+
+Això no significa que tota l'aplicació estigui lliure de possibles problemes d'accessibilitat, sinó que aquesta activitat s'ha centrat en la part de l'arquitectura i la lògica.
+
+## 6. Usabilitat
+
+Pel que fa a la usabilitat, hem millorat la gestió dels formularis perquè l'usuari pugui identificar fàcilment els errors quan introdueix les dades.
+
+Els missatges d'error apareixen al camp corresponent i indiquen què s'ha de corregir. També hem afegit la possibilitat de passar de Login a Register i tornar a Login de manera senzilla.
+
+D'aquesta manera, l'usuari rep informació quan les dades introduïdes no són correctes i pot corregir-les abans de continuar.
+
+## 7. Conclusions
+
+Amb aquesta pràctica hem après a utilitzar el patró MVVM per separar la lògica de la interfície i a treballar amb ViewModel i LiveData.
+
+També hem après com observar els canvis de les dades des dels Fragment i com gestionar les validacions dels formularis des dels ViewModel.
+
+Finalment, hem aplicat aquests conceptes tant a Login com a Register i hem comprovat que les dues pantalles funcionen correctament.
