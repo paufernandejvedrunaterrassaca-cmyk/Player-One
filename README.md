@@ -53,3 +53,31 @@ També hem incorporat un PopupMenu a les missions creades per l'usuari. Aquest m
 Per crear-lo utilitzem PopupMenu, afegim les opcions amb menu.add() i controlem quina s'ha seleccionat amb setOnMenuItemClickListener(). Si l'usuari selecciona editar, obrim la pantalla de modificació de la missió; si selecciona eliminar, es crida el mètode corresponent per treure-la de la llista.
 
 D'aquesta manera, hem pogut organitzar la navegació i les diferents opcions de l'aplicació perquè siguin fàcils d'utilitzar.
+
+# Documentació del View Modeld – Pràctica 07.1
+
+En aquesta pràctica hem modificat la pantalla de Login de Player-One per aplicar el patró MVVM i utilitzar ViewModel i LiveData.
+
+### 1. LoginViewModel
+
+Hem creat la classe `LoginViewModel`, que s'encarrega de gestionar les dades i validar el correu electrònic i la contrasenya.
+
+Hem utilitzat `MutableLiveData` per modificar les dades des del ViewModel i `LiveData` perquè el Fragment pugui observar els canvis sense modificar-les directament.
+
+També hem creat les funcions `setEmail()`, `setPassword()`, `validateEmail()`, `validatePassword()` i `validateLogin()` per gestionar i comprovar les dades introduïdes.
+
+### 2. LoginFragment
+
+Hem modificat `LoginFragment` per connectar-lo amb el ViewModel mitjançant `by viewModels()`.
+
+Hem utilitzat `observe(viewLifecycleOwner)` per detectar els errors de validació i mostrar-los als camps corresponents. També hem configurat el botó Login perquè enviï les dades al ViewModel i executi les validacions.
+
+### 3. Proves i resultat
+
+Hem comprovat el funcionament amb diferents casos: camps buits, correu incorrecte, contrasenya de menys de 6 caràcters i dades correctes. Totes les validacions han funcionat correctament.
+
+### 4. Usabilitat i accessibilitat
+
+Aquesta part de la pràctica se centra principalment en la lògica interna de l'aplicació i no en el disseny de les interfícies. Per aquest motiu, ens hem centrat en el funcionament i la validació de les dades, sense necessitat de fer modificacions específiques d'accessibilitat.
+
+Pel que fa a la usabilitat, hem incorporat missatges d'error que permeten a l'usuari identificar què ha de corregir quan introdueix dades incorrectes.
