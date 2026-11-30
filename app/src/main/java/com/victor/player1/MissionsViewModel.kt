@@ -11,12 +11,12 @@ class MissionsViewModel : ViewModel() {
 
     fun inicialitzarMissions(llista: MutableList<Mision>) {
         if (_misions.value == null) {
-            _misions.value = llista.toMutableList()
+            _misions.value = llista
         }
     }
 
     fun afegirMision(mision: Mision) {
-        val llista = _misions.value?.toMutableList() ?: return
+        val llista = _misions.value ?: return
 
         val seguentId = (llista.maxOfOrNull { it.id } ?: 0) + 1
 
@@ -30,7 +30,7 @@ class MissionsViewModel : ViewModel() {
     }
 
     fun actualitzarMision(mision: Mision) {
-        val llista = _misions.value?.toMutableList() ?: return
+        val llista = _misions.value ?: return
 
         val index = llista.indexOfFirst { it.id == mision.id }
 
@@ -41,7 +41,7 @@ class MissionsViewModel : ViewModel() {
     }
 
     fun eliminarMision(id: Int) {
-        val llista = _misions.value?.toMutableList() ?: return
+        val llista = _misions.value ?: return
 
         val index = llista.indexOfFirst { it.id == id }
 
