@@ -6,7 +6,7 @@ import android.view.View
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.victor.player1.databinding.FragmentMissionsBinding
-
+import androidx.fragment.app.activityViewModels
 class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
     FragmentMissionsBinding::inflate
 ) {
