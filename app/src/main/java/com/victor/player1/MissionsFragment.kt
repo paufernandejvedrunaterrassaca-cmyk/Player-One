@@ -4,29 +4,37 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.victor.player1.databinding.FragmentMissionsBinding
-import androidx.fragment.app.activityViewModels
+
 class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
     FragmentMissionsBinding::inflate
 ) {
 
     private lateinit var adapter: MisionAdapter
-    private lateinit var misions: MutableList<Mision>
+    private val viewModel: MissionsViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        viewModel.inicialitzarMissions(
+            MisionsDataSource.obtenirMissions(requireContext())
+        )
+
         configurarRecyclerView()
+
+        viewModel.misions.observe(viewLifecycleOwner) { misions ->
+            adapter.notifyDataSetChanged()
+        }
     }
 
     private fun configurarRecyclerView() {
-        binding.rvMissions.layoutManager = LinearLayoutManager(requireContext())
-
-        misions = MisionsDataSource.obtenirMissions(requireContext())
+        binding.rvMissions.layoutManager =
+            LinearLayoutManager(requireContext())
 
         adapter = MisionAdapter(
-            misions = misions,
+            misions = viewModel.misions.value ?: mutableListOf(),
 
             onEdit = { mision ->
                 val fragment = NewMisionFragment().apply {
@@ -34,23 +42,18 @@ class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
                         putInt("mision_id", mision.id)
                     }
                 }
+
                 navigateTo(fragment)
             },
 
             onDelete = { mision ->
-                val posicio = misions.indexOfFirst {
-                    it.id == mision.id
-                }
+                viewModel.eliminarMision(mision.id)
 
-                if (posicio != -1) {
-                    adapter.removeAt(posicio)
-
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.missio_eliminar) + ": " + mision.titol,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.missio_eliminar) + ": " + mision.titol,
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         ) { mision ->
             Log.d("MissionsFragment", "Missió: ${mision.titol}")
