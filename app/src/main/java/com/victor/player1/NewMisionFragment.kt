@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.Toast
+import androidx.fragment.app.activityViewModels
 import com.victor.player1.databinding.FragmentNewMisionBinding
 
 class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
@@ -11,6 +12,8 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
 ) {
 
     private var misionEditar: Mision? = null
+
+    private val viewModel: MissionsViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -26,9 +29,8 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
         val id = arguments?.getInt("mision_id", -1) ?: -1
 
         if (id != -1) {
-            misionEditar = MisionsDataSource
-                .obtenirMissions(requireContext())
-                .firstOrNull { it.id == id && it.creadaPerUsuari }
+            misionEditar = viewModel.misions.value
+                ?.firstOrNull { it.id == id && it.creadaPerUsuari }
 
             misionEditar?.let { mision ->
                 binding.inputMissionName.setText(mision.titol)
@@ -53,11 +55,9 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
             return
         }
 
-        val misions = MisionsDataSource.obtenirMissions(requireContext())
-
         if (misionEditar == null) {
             val novaMision = Mision(
-                id = MisionsDataSource.obtenirSeguentId(requireContext()),
+                id = 0,
                 emoji = "⭐",
                 titol = nom,
                 descripcio = descripcio,
@@ -69,22 +69,20 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
                 creadaPerUsuari = true
             )
 
-            misions.add(novaMision)
+            viewModel.afegirMision(novaMision)
 
             Log.d("NewMisionFragment", "Missió creada: $nom")
 
         } else {
-            val index = misions.indexOfFirst { it.id == misionEditar!!.id }
+            val misionActualitzada = misionEditar!!.copy(
+                titol = nom,
+                descripcio = descripcio,
+                xp = recompensa
+            )
 
-            if (index != -1) {
-                misions[index] = misionEditar!!.copy(
-                    titol = nom,
-                    descripcio = descripcio,
-                    xp = recompensa
-                )
+            viewModel.actualitzarMision(misionActualitzada)
 
-                Log.d("NewMisionFragment", "Missió modificada: $nom")
-            }
+            Log.d("NewMisionFragment", "Missió modificada: $nom")
         }
 
         Toast.makeText(
