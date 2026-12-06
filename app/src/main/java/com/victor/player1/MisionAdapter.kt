@@ -1,6 +1,5 @@
 package com.victor.player1
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -123,20 +122,12 @@ class MisionViewHolder(
 }
 
 class MisionAdapter(
-    private val misions: MutableList<Mision>,
-    private val mostrarNomésCreades: Boolean = false,
     private val onEdit: (Mision) -> Unit = {},
     private val onDelete: (Mision) -> Unit = {},
     private val onClick: (Mision) -> Unit
 ) : RecyclerView.Adapter<MisionViewHolder>() {
 
-    private fun obtenirMissionsVisibles(): List<Mision> {
-        return if (mostrarNomésCreades) {
-            misions.filter { it.creadaPerUsuari }
-        } else {
-            misions
-        }
-    }
+    private var misions: List<Mision> = emptyList()
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -152,7 +143,7 @@ class MisionAdapter(
     }
 
     override fun getItemCount(): Int {
-        return obtenirMissionsVisibles().size
+        return misions.size
     }
 
     override fun onBindViewHolder(
@@ -160,66 +151,15 @@ class MisionAdapter(
         position: Int
     ) {
         holder.bind(
-            obtenirMissionsVisibles()[position],
+            misions[position],
             onClick,
             onEdit,
             onDelete
         )
     }
 
-    fun add(m: Mision) {
-        val novaMision = m.copy(creadaPerUsuari = true)
-
-        misions.add(novaMision)
+    fun updateList(novaLlista: List<Mision>) {
+        misions = novaLlista
         notifyDataSetChanged()
-
-        Log.d("MisionAdapter", "Afegida: ${novaMision.titol}")
-    }
-
-    fun update(pos: Int, m: Mision) {
-        val missionsVisibles = obtenirMissionsVisibles()
-
-        if (pos !in missionsVisibles.indices) return
-
-        val misionAntiga = missionsVisibles[pos]
-
-        if (!misionAntiga.creadaPerUsuari) return
-
-        val indexReal = misions.indexOfFirst {
-            it.id == misionAntiga.id
-        }
-
-        if (indexReal == -1) return
-
-        misions[indexReal] = m.copy(
-            id = misionAntiga.id,
-            creadaPerUsuari = true
-        )
-
-        notifyDataSetChanged()
-
-        Log.d("MisionAdapter", "Modificada: ${m.titol}")
-    }
-
-    fun removeAt(pos: Int) {
-        val missionsVisibles = obtenirMissionsVisibles()
-
-        if (pos !in missionsVisibles.indices) return
-
-        val mision = missionsVisibles[pos]
-
-        if (!mision.creadaPerUsuari) return
-
-        val indexReal = misions.indexOfFirst {
-            it.id == mision.id
-        }
-
-        if (indexReal == -1) return
-
-        val m = misions.removeAt(indexReal)
-
-        notifyDataSetChanged()
-
-        Log.d("MisionAdapter", "Eliminada: ${m.titol}")
     }
 }
