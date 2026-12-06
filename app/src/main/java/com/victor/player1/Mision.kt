@@ -6,6 +6,17 @@ enum class Estat {
     COMPLETADA
 }
 
+enum class DuradaMision {
+    TEMPORAL,
+    PERMANENT
+}
+
+enum class FrequenciaMision {
+    DIARIA,
+    SETMANAL,
+    MENSUAL
+}
+
 data class Mision(
     val id: Int,
     val emoji: String,

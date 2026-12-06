@@ -19,7 +19,9 @@ object MisionsDataSource {
                     3,
                     50,
                     100,
-                    Estat.EN_PROGRES
+                    Estat.EN_PROGRES,
+                    durada = DuradaMision.TEMPORAL,
+                    frequencia = FrequenciaMision.SETMANAL
                 ),
                 Mision(
                     2,
@@ -30,7 +32,9 @@ object MisionsDataSource {
                     20,
                     50,
                     100,
-                    Estat.EN_PROGRES
+                    Estat.EN_PROGRES,
+                    durada = DuradaMision.TEMPORAL,
+                    frequencia = FrequenciaMision.DIARIA
                 ),
                 Mision(
                     3,
@@ -41,7 +45,9 @@ object MisionsDataSource {
                     1,
                     50,
                     100,
-                    Estat.PENDENT
+                    Estat.PENDENT,
+                    durada = DuradaMision.TEMPORAL,
+                    frequencia = FrequenciaMision.MENSUAL
                 )
             )
         }
