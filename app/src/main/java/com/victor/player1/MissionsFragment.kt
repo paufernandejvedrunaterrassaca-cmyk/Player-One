@@ -1,7 +1,6 @@
 package com.victor.player1
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
@@ -24,8 +23,8 @@ class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
 
         configurarRecyclerView()
 
-        viewModel.misions.observe(viewLifecycleOwner) { misions ->
-            adapter.notifyDataSetChanged()
+        viewModel.misionsFiltrades.observe(viewLifecycleOwner) { misions ->
+            adapter.updateList(misions)
         }
     }
 
@@ -34,7 +33,6 @@ class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
             LinearLayoutManager(requireContext())
 
         adapter = MisionAdapter(
-            misions = viewModel.misions.value ?: mutableListOf(),
 
             onEdit = { mision ->
                 val fragment = NewMisionFragment().apply {
@@ -55,9 +53,8 @@ class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
                     Toast.LENGTH_SHORT
                 ).show()
             }
-        ) { mision ->
-            Log.d("MissionsFragment", "Missió: ${mision.titol}")
-        }
+
+        ) { }
 
         binding.rvMissions.adapter = adapter
     }

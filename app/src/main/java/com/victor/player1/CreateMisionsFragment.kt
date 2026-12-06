@@ -28,9 +28,6 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
         )
 
         adapter = MisionAdapter(
-            misions = viewModel.misions.value ?: mutableListOf(),
-            mostrarNomésCreades = true,
-
             onEdit = { mision ->
                 val fragment = NewMisionFragment().apply {
                     arguments = Bundle().apply {
@@ -43,12 +40,12 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
             onDelete = { mision ->
                 viewModel.eliminarMision(mision)
 
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.missio_eliminar) + ": " + mision.titol,
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                Toast.makeText(
+                    requireContext(),
+                    getString(R.string.missio_eliminar) + ": " + mision.titol,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         ) { }
 
         binding.rvMissionsCreades.layoutManager =
@@ -56,8 +53,8 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
 
         binding.rvMissionsCreades.adapter = adapter
 
-        viewModel.misions.observe(viewLifecycleOwner) {
-            adapter.notifyDataSetChanged()
+        viewModel.misionsCreades.observe(viewLifecycleOwner) { misions ->
+            adapter.updateList(misions)
         }
     }
 

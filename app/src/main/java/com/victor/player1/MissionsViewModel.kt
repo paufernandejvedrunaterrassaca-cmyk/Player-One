@@ -10,6 +10,8 @@ class MissionsViewModel : ViewModel() {
     val misions: LiveData<MutableList<Mision>> = _misions
     private val _misionsFiltrades = MutableLiveData<List<Mision>>(emptyList())
     val misionsFiltrades: LiveData<List<Mision>> = _misionsFiltrades
+    private val _misionsCreades = MutableLiveData<List<Mision>>(emptyList())
+    val misionsCreades: LiveData<List<Mision>> = _misionsCreades
     private val _duradaSeleccionada =
         MutableLiveData(DuradaMision.TEMPORAL)
     val duradaSeleccionada: LiveData<DuradaMision> = _duradaSeleccionada
@@ -24,6 +26,7 @@ class MissionsViewModel : ViewModel() {
         if (_misions.value == null) {
             _misions.value = llista
             actualitzarMisionsFiltrades()
+            actualitzarMisionsCreades()
         }
     }
 
@@ -41,6 +44,7 @@ class MissionsViewModel : ViewModel() {
         _misions.value = llista
 
         actualitzarMisionsFiltrades()
+        actualitzarMisionsCreades()
     }
 
     fun actualitzarMision(
@@ -60,6 +64,7 @@ class MissionsViewModel : ViewModel() {
         _misions.value = llista
 
         actualitzarMisionsFiltrades()
+        actualitzarMisionsCreades()
     }
 
     fun eliminarMision(mision: Mision) {
@@ -73,6 +78,7 @@ class MissionsViewModel : ViewModel() {
         _misions.value = llista
 
         actualitzarMisionsFiltrades()
+        actualitzarMisionsCreades()
     }
 
     fun seleccionarDurada(durada: DuradaMision) {
@@ -108,4 +114,8 @@ class MissionsViewModel : ViewModel() {
         _misionsFiltrades.value = resultat
     }
 
+    private fun actualitzarMisionsCreades() {
+        val llista = _misions.value ?: return
+        _misionsCreades.value = llista.filter { it.creadaPerUsuari }
+    }
 }
