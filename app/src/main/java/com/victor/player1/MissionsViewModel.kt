@@ -9,6 +9,8 @@ class MissionsViewModel : ViewModel() {
     private val _misions = MutableLiveData<MutableList<Mision>>()
     val misions: LiveData<MutableList<Mision>> = _misions
 
+    private var seguentId = 4
+
     fun inicialitzarMissions(llista: MutableList<Mision>) {
         if (_misions.value == null) {
             _misions.value = llista
@@ -18,32 +20,38 @@ class MissionsViewModel : ViewModel() {
     fun afegirMision(mision: Mision) {
         val llista = _misions.value ?: return
 
-        val seguentId = (llista.maxOfOrNull { it.id } ?: 0) + 1
-
         val novaMision = mision.copy(
             id = seguentId,
             creadaPerUsuari = true
         )
 
+        seguentId++
+
         llista.add(novaMision)
         _misions.value = llista
     }
 
-    fun actualitzarMision(mision: Mision) {
+    fun actualitzarMision(
+        misionOriginal: Mision,
+        misionActualitzada: Mision
+    ) {
         val llista = _misions.value ?: return
 
-        val index = llista.indexOfFirst { it.id == mision.id }
+        val index = llista.indexOf(misionOriginal)
 
         if (index == -1 || !llista[index].creadaPerUsuari) return
 
-        llista[index] = mision.copy(creadaPerUsuari = true)
+        llista[index] = misionActualitzada.copy(
+            creadaPerUsuari = true
+        )
+
         _misions.value = llista
     }
 
-    fun eliminarMision(id: Int) {
+    fun eliminarMision(mision: Mision) {
         val llista = _misions.value ?: return
 
-        val index = llista.indexOfFirst { it.id == id }
+        val index = llista.indexOf(mision)
 
         if (index == -1 || !llista[index].creadaPerUsuari) return
 

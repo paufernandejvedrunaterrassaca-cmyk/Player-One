@@ -47,7 +47,7 @@ class MissionsFragment : BindingFragment<FragmentMissionsBinding>(
             },
 
             onDelete = { mision ->
-                viewModel.eliminarMision(mision.id)
+                viewModel.eliminarMision(mision)
 
                 Toast.makeText(
                     requireContext(),
