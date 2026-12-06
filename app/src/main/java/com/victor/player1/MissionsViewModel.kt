@@ -8,12 +8,22 @@ class MissionsViewModel : ViewModel() {
 
     private val _misions = MutableLiveData<MutableList<Mision>>()
     val misions: LiveData<MutableList<Mision>> = _misions
+    private val _misionsFiltrades = MutableLiveData<List<Mision>>(emptyList())
+    val misionsFiltrades: LiveData<List<Mision>> = _misionsFiltrades
+    private val _duradaSeleccionada =
+        MutableLiveData(DuradaMision.TEMPORAL)
+    val duradaSeleccionada: LiveData<DuradaMision> = _duradaSeleccionada
+    private val _frequenciaSeleccionada =
+        MutableLiveData<FrequenciaMision?>(null)
+    val frequenciaSeleccionada: LiveData<FrequenciaMision?> =
+        _frequenciaSeleccionada
 
     private var seguentId = 4
 
     fun inicialitzarMissions(llista: MutableList<Mision>) {
         if (_misions.value == null) {
             _misions.value = llista
+            actualitzarMisionsFiltrades()
         }
     }
 
@@ -29,6 +39,8 @@ class MissionsViewModel : ViewModel() {
 
         llista.add(novaMision)
         _misions.value = llista
+
+        actualitzarMisionsFiltrades()
     }
 
     fun actualitzarMision(
@@ -46,6 +58,8 @@ class MissionsViewModel : ViewModel() {
         )
 
         _misions.value = llista
+
+        actualitzarMisionsFiltrades()
     }
 
     fun eliminarMision(mision: Mision) {
@@ -57,5 +71,41 @@ class MissionsViewModel : ViewModel() {
 
         llista.removeAt(index)
         _misions.value = llista
+
+        actualitzarMisionsFiltrades()
     }
+
+    fun seleccionarDurada(durada: DuradaMision) {
+        _duradaSeleccionada.value = durada
+
+        if (durada == DuradaMision.PERMANENT) {
+            _frequenciaSeleccionada.value = null
+        }
+
+        actualitzarMisionsFiltrades()
+    }
+
+    fun seleccionarFrequencia(frequencia: FrequenciaMision?) {
+        if (_duradaSeleccionada.value != DuradaMision.TEMPORAL) return
+
+        _frequenciaSeleccionada.value = frequencia
+
+        actualitzarMisionsFiltrades()
+    }
+
+    private fun actualitzarMisionsFiltrades() {
+        val llista = _misions.value ?: return
+        val durada = _duradaSeleccionada.value ?: DuradaMision.TEMPORAL
+        val frequencia = _frequenciaSeleccionada.value
+
+        val resultat = llista.filter { mision ->
+            mision.durada == durada &&
+                    (durada == DuradaMision.PERMANENT ||
+                            frequencia == null ||
+                            mision.frequencia == frequencia)
+        }
+
+        _misionsFiltrades.value = resultat
+    }
+
 }
