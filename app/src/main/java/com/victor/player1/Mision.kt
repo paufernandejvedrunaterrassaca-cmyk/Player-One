@@ -16,5 +16,7 @@ data class Mision(
     val xp: Int,
     val monedes: Int,
     val estat: Estat,
-    val creadaPerUsuari: Boolean = false
+    val creadaPerUsuari: Boolean = false,
+    val durada: DuradaMision = DuradaMision.TEMPORAL,
+    val frequencia: FrequenciaMision? = null
 )
