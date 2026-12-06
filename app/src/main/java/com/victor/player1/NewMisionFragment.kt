@@ -17,6 +17,10 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        viewModel.inicialitzarMissions(
+            MisionsDataSource.obtenirMissions(requireContext())
+        )
+
         carregarMisionEditar()
 
         binding.btnSaveMission.setOnClickListener {
