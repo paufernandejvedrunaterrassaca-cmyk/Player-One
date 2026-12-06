@@ -1,7 +1,6 @@
 package com.victor.player1
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
@@ -71,8 +70,6 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
 
             viewModel.afegirMision(novaMision)
 
-            Log.d("NewMisionFragment", "Missió creada: $nom")
-
         } else {
             val misionActualitzada = misionEditar!!.copy(
                 titol = nom,
@@ -80,9 +77,7 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
                 xp = recompensa
             )
 
-            viewModel.actualitzarMision(misionActualitzada)
-
-            Log.d("NewMisionFragment", "Missió modificada: $nom")
+            viewModel.actualitzarMision(misionEditar!!, misionActualitzada)
         }
 
         Toast.makeText(

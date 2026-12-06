@@ -1,18 +1,18 @@
 package com.victor.player1
 
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.victor.player1.databinding.FragmentCreateMisionsBinding
+import androidx.fragment.app.activityViewModels
 
 class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
     FragmentCreateMisionsBinding::inflate
 ) {
 
     private lateinit var adapter: MisionAdapter
-    private lateinit var misions: MutableList<Mision>
+    private val viewModel: MissionsViewModel by activityViewModels()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -22,10 +22,13 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
     }
 
     private fun configurarRecyclerView() {
-        misions = MisionsDataSource.obtenirMissions(requireContext())
+
+        viewModel.inicialitzarMissions(
+            MisionsDataSource.obtenirMissions(requireContext())
+        )
 
         adapter = MisionAdapter(
-            misions = misions,
+            misions = viewModel.misions.value ?: mutableListOf(),
             mostrarNomésCreades = true,
 
             onEdit = { mision ->
@@ -38,12 +41,7 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
             },
 
             onDelete = { mision ->
-                val posicio = misions
-                    .filter { it.creadaPerUsuari }
-                    .indexOfFirst { it.id == mision.id }
-
-                if (posicio != -1) {
-                    adapter.removeAt(posicio)
+                viewModel.eliminarMision(mision)
 
                     Toast.makeText(
                         requireContext(),
@@ -51,18 +49,16 @@ class CreateMisionsFragment : BindingFragment<FragmentCreateMisionsBinding>(
                         Toast.LENGTH_SHORT
                     ).show()
                 }
-            }
-        ) { mision ->
-            Log.d(
-                "CreateMisionsFragment",
-                "Missió seleccionada: ${mision.titol}"
-            )
-        }
+        ) { }
 
         binding.rvMissionsCreades.layoutManager =
             LinearLayoutManager(requireContext())
 
         binding.rvMissionsCreades.adapter = adapter
+
+        viewModel.misions.observe(viewLifecycleOwner) {
+            adapter.notifyDataSetChanged()
+        }
     }
 
     private fun configurarBotons() {
