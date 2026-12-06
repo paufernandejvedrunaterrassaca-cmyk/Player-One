@@ -5,12 +5,15 @@ import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.activityViewModels
 import com.victor.player1.databinding.FragmentNewMisionBinding
+import androidx.core.content.ContextCompat
 
 class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
     FragmentNewMisionBinding::inflate
 ) {
 
     private var misionEditar: Mision? = null
+    private var duradaSeleccionada = DuradaMision.TEMPORAL
+    private var frequenciaSeleccionada = FrequenciaMision.DIARIA
 
     private val viewModel: MissionsViewModel by activityViewModels()
 
@@ -22,10 +25,70 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
         )
 
         carregarMisionEditar()
+        configurarSelectors()
 
         binding.btnSaveMission.setOnClickListener {
             guardarMision()
         }
+    }
+
+    private fun configurarSelectors() {
+
+        binding.optionTemporary.setOnClickListener {
+            duradaSeleccionada = DuradaMision.TEMPORAL
+            actualizarSeleccion()
+        }
+
+        binding.optionPermanent.setOnClickListener {
+            duradaSeleccionada = DuradaMision.PERMANENT
+            actualizarSeleccion()
+        }
+
+        binding.optionDaily.setOnClickListener {
+            frequenciaSeleccionada = FrequenciaMision.DIARIA
+            actualizarSeleccion()
+        }
+
+        binding.optionWeekly.setOnClickListener {
+            frequenciaSeleccionada = FrequenciaMision.SETMANAL
+            actualizarSeleccion()
+        }
+
+        binding.optionMonthly.setOnClickListener {
+            frequenciaSeleccionada = FrequenciaMision.MENSUAL
+            actualizarSeleccion()
+        }
+
+        actualizarSeleccion()
+    }
+
+    private fun actualizarSeleccion() {
+
+        val dorado = ContextCompat.getColor(requireContext(), R.color.gold)
+        val gris = ContextCompat.getColor(requireContext(), R.color.grey_blue)
+
+        binding.optionTemporary.setTextColor(
+            if (duradaSeleccionada == DuradaMision.TEMPORAL) dorado else gris
+        )
+
+        binding.optionPermanent.setTextColor(
+            if (duradaSeleccionada == DuradaMision.PERMANENT) dorado else gris
+        )
+
+        binding.layoutMissionFrequency.visibility =
+            if (duradaSeleccionada == DuradaMision.TEMPORAL) View.VISIBLE else View.GONE
+
+        binding.optionDaily.setTextColor(
+            if (frequenciaSeleccionada == FrequenciaMision.DIARIA) dorado else gris
+        )
+
+        binding.optionWeekly.setTextColor(
+            if (frequenciaSeleccionada == FrequenciaMision.SETMANAL) dorado else gris
+        )
+
+        binding.optionMonthly.setTextColor(
+            if (frequenciaSeleccionada == FrequenciaMision.MENSUAL) dorado else gris
+        )
     }
 
     private fun carregarMisionEditar() {
@@ -39,6 +102,11 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
                 binding.inputMissionName.setText(mision.titol)
                 binding.inputMissionDescription.setText(mision.descripcio)
                 binding.inputMissionReward.setText(mision.xp.toString())
+
+                duradaSeleccionada = mision.durada
+                frequenciaSeleccionada = mision.frequencia ?: FrequenciaMision.DIARIA
+
+                actualizarSeleccion()
             }
         }
     }
@@ -69,7 +137,13 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
                 xp = recompensa,
                 monedes = 0,
                 estat = Estat.PENDENT,
-                creadaPerUsuari = true
+                creadaPerUsuari = true,
+                durada = duradaSeleccionada,
+                frequencia = if (duradaSeleccionada == DuradaMision.TEMPORAL) {
+                    frequenciaSeleccionada
+                } else {
+                    null
+                }
             )
 
             viewModel.afegirMision(novaMision)
@@ -78,7 +152,13 @@ class NewMisionFragment : BindingFragment<FragmentNewMisionBinding>(
             val misionActualitzada = misionEditar!!.copy(
                 titol = nom,
                 descripcio = descripcio,
-                xp = recompensa
+                xp = recompensa,
+                durada = duradaSeleccionada,
+                frequencia = if (duradaSeleccionada == DuradaMision.TEMPORAL) {
+                    frequenciaSeleccionada
+                } else {
+                    null
+                }
             )
 
             viewModel.actualitzarMision(misionEditar!!, misionActualitzada)

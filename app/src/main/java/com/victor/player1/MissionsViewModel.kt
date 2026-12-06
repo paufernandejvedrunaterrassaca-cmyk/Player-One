@@ -20,11 +20,12 @@ class MissionsViewModel : ViewModel() {
     val frequenciaSeleccionada: LiveData<FrequenciaMision?> =
         _frequenciaSeleccionada
 
-    private var seguentId = 4
+    private var seguentId = 1
 
     fun inicialitzarMissions(llista: MutableList<Mision>) {
         if (_misions.value == null) {
             _misions.value = llista
+            seguentId = (llista.maxOfOrNull { it.id } ?: 0) + 1
             actualitzarMisionsFiltrades()
             actualitzarMisionsCreades()
         }

@@ -70,6 +70,7 @@
                 android:textStyle="bold" />
 
             <View
+                android:id="@+id/indicatorAllMissions"
                 android:layout_width="match_parent"
                 android:layout_height="3dp"
                 android:layout_gravity="bottom"
@@ -91,6 +92,14 @@
                 android:textColor="@color/grey_blue"
                 android:textSize="14sp" />
 
+            <View
+                android:id="@+id/indicatorDailyMissions"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:background="@color/gold"
+                android:visibility="gone" />
+
         </FrameLayout>
 
         <FrameLayout
@@ -107,6 +116,14 @@
                 android:textColor="@color/grey_blue"
                 android:textSize="14sp" />
 
+            <View
+                android:id="@+id/indicatorWeeklyMissions"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:background="@color/gold"
+                android:visibility="gone" />
+
         </FrameLayout>
 
         <FrameLayout
@@ -122,6 +139,14 @@
                 android:text="@string/missions_pestanya_mensuals"
                 android:textColor="@color/grey_blue"
                 android:textSize="14sp" />
+
+            <View
+                android:id="@+id/indicatorMonthlyMissions"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_gravity="bottom"
+                android:background="@color/gold"
+                android:visibility="gone" />
 
         </FrameLayout>
 

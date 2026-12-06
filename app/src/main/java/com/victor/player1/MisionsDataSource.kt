@@ -48,6 +48,19 @@ object MisionsDataSource {
                     Estat.PENDENT,
                     durada = DuradaMision.TEMPORAL,
                     frequencia = FrequenciaMision.MENSUAL
+                ),
+                Mision(
+                    4,
+                    context.getString(R.string.missio_fossilhunt_emoji),
+                    context.getString(R.string.missio_fossilhunt_titol),
+                    context.getString(R.string.missio_fossilhunt_descripcio),
+                    0,
+                    2,
+                    50,
+                    100,
+                    Estat.PENDENT,
+                    durada = DuradaMision.PERMANENT,
+                    frequencia = null
                 )
             )
         }
