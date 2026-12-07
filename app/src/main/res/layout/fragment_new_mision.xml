@@ -196,8 +196,10 @@
         <Button
             android:id="@+id/btn_save_mission"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
+            android:minHeight="54dp"
+            android:padding="12dp"
             android:backgroundTint="@color/gold"
             android:contentDescription="@string/nova_missio_guardar_desc"
             android:text="@string/nova_missio_guardar"
