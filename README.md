@@ -130,3 +130,92 @@ Amb aquesta pràctica hem après a utilitzar el patró MVVM per separar la lògi
 També hem après com observar els canvis de les dades des dels Fragment i com gestionar les validacions dels formularis des dels ViewModel.
 
 Finalment, hem aplicat aquests conceptes tant a Login com a Register i hem comprovat que les dues pantalles funcionen correctament.
+
+# Documentació de la gestió de missions, usabilitat i accessibilitat – Pràctica 07.2
+
+En aquesta pràctica hem treballat amb la gestió de les missions de Player-One mitjançant RecyclerView i ViewModel. També hem revisat la interfície per millorar-ne la usabilitat i l'accessibilitat.
+
+L'objectiu ha estat permetre crear, modificar i eliminar missions, aplicar filtres per mostrar diferents tipus de missions i facilitar la interacció amb els elements de l'aplicació.
+
+## 1. Gestió de les missions
+
+Hem treballat amb la classe `Mision`, que representa les dades de cada missió, i amb els seus estats per diferenciar si està pendent, en progrés o completada.
+
+Hem utilitzat `MissionsViewModel` per gestionar les dades i les operacions de les missions. També hem treballat amb `LiveData` i `MutableLiveData` perquè els fragments puguin observar els canvis i actualitzar la interfície.
+
+Hem implementat les operacions necessàries per:
+- Afegir missions noves.
+- Modificar missions existents.
+- Eliminar missions creades per l'usuari.
+- Actualitzar la informació de les missions.
+
+## 2. RecyclerView i Adapter
+
+Hem utilitzat `RecyclerView` per mostrar les missions en forma de llista.
+
+Per gestionar-ne la visualització hem creat `MisionAdapter` i `MisionViewHolder`. L'Adapter s'encarrega de proporcionar les dades de cada missió i el ViewHolder relaciona aquesta informació amb els elements de la targeta.
+
+Cada targeta mostra el nom, la descripció, l'estat, el progrés i les recompenses de la missió.
+
+També hem incorporat un menú d'opcions per permetre modificar o eliminar les missions creades per l'usuari.
+
+## 3. Filtres de les missions
+
+Hem incorporat filtres per canviar les missions que es mostren al RecyclerView.
+
+La pantalla diferencia dos tipus de missions:
+- **Temporals:** permeten filtrar entre totes, diàries, setmanals i mensuals.
+- **Permanents:** mostren les missions permanents i amaguen els filtres de freqüència, ja que no són necessaris.
+
+D'aquesta manera, l'usuari pot trobar més fàcilment les missions que vol consultar.
+
+## 4. Formulari de creació i modificació
+
+Hem treballat amb el formulari per crear missions noves i modificar-ne d'existents.
+
+El formulari permet introduir el nom, la descripció, el tipus, la freqüència i la recompensa.
+
+També hem incorporat validacions per evitar guardar missions amb el nom buit o una recompensa no vàlida. Quan es produeix un error, es mostra el missatge corresponent al camp que s'ha de corregir.
+
+Això facilita que l'usuari identifiqui els errors i pugui corregir les dades abans de guardar la missió.
+
+## 5. Usabilitat i accessibilitat
+
+Hem revisat diferents aspectes de la interfície per facilitar-ne l'ús i millorar-ne l'accessibilitat.
+
+Pel que fa a la usabilitat, hem ampliat la superfície dels elements interactius següents:
+- Les icones del rellotge i de l'escut, que ara tenen una mida de 48dp × 48dp.
+- El botó d'opcions de les targetes, que hem ampliat de 40dp × 40dp a 48dp × 48dp.
+
+També hem revisat la distribució dels filtres, amagant els de freqüència quan se seleccionen les missions permanents. Així només es mostren les opcions necessàries en cada moment.
+
+Pel que fa a l'accessibilitat, hem revisat els atributs que ja estaven implementats:
+- `labelFor`, per relacionar les etiquetes amb els camps del formulari.
+- `contentDescription`, per descriure les icones i els botons.
+- `importantForAccessibility="no"`, per evitar que els emojis decoratius interfereixin en la lectura.
+- La descripció de la barra de progrés, que informa del progrés actual i de l'objectiu.
+- Els estats de les missions, que es mostren amb text i color i no depenen únicament del color.
+
+Finalment, hem comprovat amb TalkBack que es poden identificar els elements de les diferents pantalles, que els errors del formulari s'anuncien correctament i que la navegació inferior indica els cinc apartats i quin està seleccionat.
+
+## 6. Proves realitzades
+
+Hem provat les diferents funcionalitats per comprovar que funcionen correctament.
+
+Algunes de les comprovacions realitzades són:
+- Crear, modificar i eliminar missions.
+- Seleccionar els diferents tipus de missió.
+- Aplicar els filtres de freqüència.
+- Comprovar que el RecyclerView mostra les missions corresponents.
+- Obrir el menú d'opcions de les targetes.
+- Comprovar els missatges d'error del formulari.
+- Verificar amb TalkBack la lectura dels elements i dels errors de validació.
+- Comprovar que els selectors i els botons continuen funcionant després d'ampliar-ne la mida.
+
+## 7. Conclusions
+
+Amb aquesta pràctica hem après a gestionar una llista de dades amb RecyclerView, Adapter, ViewHolder i ViewModel, i a utilitzar filtres per modificar els elements que es mostren.
+
+També hem treballat la usabilitat i l'accessibilitat, ampliant alguns elements interactius, revisant les descripcions accessibles i comprovant el funcionament de TalkBack.
+
+Finalment, hem comprovat les funcionalitats implementades i hem vist la importància de crear una interfície que sigui fàcil d'utilitzar i que permeti accedir a la informació de diferents maneres.
