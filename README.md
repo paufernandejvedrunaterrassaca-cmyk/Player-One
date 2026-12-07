@@ -1,4 +1,5 @@
 ## VIDEO ACTIVITAT 5 I 6: https://youtu.be/t3jjr4glgDs
+## VIDEO ACTIVITAT 7.1 I 7.2: https://drive.google.com/file/d/1tI9YrTAknuLEikuoQJ82i8yVSDl0CpoB/view?usp=sharing
 
 # DOCUMENTACIÓ DEL CODI ACTIVITAT 6
 
